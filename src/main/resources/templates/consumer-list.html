@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consumer Directory - E-Complaint Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle, #f5efeb 30%, #c8d9e6 70%, #3A677A 125%);
+            min-height: 100vh;
+            color: #2f4156;
+        }
+        .navbar-admin {
+            background-color: #2f4156 !important; 
+            border-bottom: 1.5px solid #3A677A;
+        }
+        .navbar-admin {
+            background-color: #2f4156;
+            border-bottom: 1.5px solid #3A677A;
+        }
+        .navbar-brand {
+            font-size: 1.65rem !important; /* Increased size */
+            pointer-events: none;          /* Makes it completely unclickable */
+            cursor: default;
+        }
+        .nav-brand-theme {
+            color: #f5ece5 !important; 
+            font-weight: 700;
+        }
+        .navbar-nav .nav-link {
+            font-size: 1.15rem !important;
+            color: #ffffff !important; /* Force clickable options (Dashboard) to be bright white */
+        }
+        .disabled-nav-link {
+            pointer-events: none;
+            cursor: default;
+            opacity: 0.55 !important; /* Softly faded inactive disabled options */
+        }
+        .disabled-nav-link.active {
+            color: #f5ece5 !important; /* Active disabled option is bright sand color */
+            opacity: 0.75 !important; /* Slightly faded active disabled option */
+        }
+        .navbar .btn {
+            font-size: 1rem !important;
+        }
+        .container.my-5 {
+            margin-top: 14vh !important;
+        }
+        .nav-brand-theme {
+            color: #ffffff !important; 
+            font-weight: 700;
+        }
+        .catalog-card {
+            background: #ffffff !important; 
+            color: #2f4156 !important;
+            border-radius: 12px;
+            border: 1.5px solid #c8d9e6; 
+        }
+        .table-consumers {
+            color: #2f4156 !important;
+        }
+        .table-consumers th {
+            color: #3A677A !important; 
+            font-weight: 600;
+        }
+        .table-consumers td {
+            color: #2f4156 !important;
+        }
+        .text-beige-accent {
+            color: #a89d8c !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Admin Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-admin shadow-sm py-3">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand nav-brand-theme" th:href="@{/admin/dashboard}">
+            <i class="bi bi-shield-lock-fill me-1" style="color: #607ea2;"></i> E-Complaint Admin Portal
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end align-items-center" id="adminNavbar">
+            <ul class="navbar-nav align-items-center">
+                <li class="nav-item"><a class="nav-link" th:href="@{/admin/dashboard}"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                <li class="nav-item"><span class="nav-link disabled-nav-link active"><i class="bi bi-people"></i> Consumers</span></li>
+                <li class="nav-item"><span class="nav-link disabled-nav-link"><i class="bi bi-list-stars"></i> Complaints</span></li>
+                <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                    <a class="btn btn-outline-light btn-sm px-3" th:href="@{/admin/logout}">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5 px-3">
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <div class="card catalog-card shadow-sm p-3 p-sm-4">
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+                    <h3 class="fw-bold mb-0 theme-text">
+                        <i class="bi bi-people-fill me-1" style="color: #8197ac;"></i> Registered Consumers Directory
+                    </h3>
+                </div>
+
+                <!-- Empty State -->
+                <div th:if="${#lists.isEmpty(consumers)}" class="text-center py-4 text-beige-accent" role="alert">
+                    <i class="bi bi-info-circle me-1"></i> No consumers registered in the system yet.
+                </div>
+
+                <!-- Consumer Catalog Table -->
+                <div th:if="${not #lists.isEmpty(consumers)}" class="table-responsive">
+                    <table class="table table-striped table-bordered align-middle table-consumers mb-0">
+                        <thead>
+                            <tr>
+                                <th style="width: 5%">ID</th>
+                                <th style="width: 15%">Consumer Number</th>
+                                <th style="width: 15%">Full Name</th>
+                                <th style="width: 15%">Mobile Number</th>
+                                <th style="width: 20%">Email Address</th>
+                                <th style="width: 20%">Installation Address</th>
+                                <th style="width: 10%">Date Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="cons : ${consumers}">
+                                <td th:text="${cons.consumerId}">1</td>
+                                <td class="fw-bold text-warning text-nowrap" th:text="${cons.consumerNumber}">con0000</td>
+                                <td class="text-nowrap" th:text="${cons.name}">Full Name</td>
+                                <td class="text-nowrap" th:text="${cons.mobile}">Mobile</td>
+                                <td class="text-break" th:text="${cons.email}">Email</td>
+                                <td class="text-break" th:text="${cons.address}">Address</td>
+                                <td class="text-nowrap">
+                                    <span th:if="${cons.registrationDate != null}" th:text="${#temporals.format(cons.registrationDate, 'dd-MMM-yyyy')}"></span>
+                                    <span th:if="${cons.registrationDate == null}">01-Jul-2026</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
